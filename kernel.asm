@@ -11,6 +11,17 @@ section .text
 global start
 extern kmain; defined in c
 
+read_port:
+    mov edx, [esp + 4]; argument -> gets pushed into stack so just read from stack
+    in al, dx; IN io port
+    ret
+
+write_port:
+    mov edx, [esp + 4]; (1/2) arguments
+    mov al, [esp + 4 + 4]; (2/2) arguments
+    out dx, al; OUT io port
+    ret
+
 start:
     cli; = clear-interrupts
     mov esp, stack_space; set stack pointer
