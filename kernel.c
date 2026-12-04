@@ -1,4 +1,13 @@
 
+// Interrupt Descriptor Table
+struct IDT_entry {
+    unsigned short int offset_lowerbits;
+    unsigned short int selector;
+    unsigned char zero;
+    unsigned char type_attr;
+    unsigned short int offset_highterbits;
+};
+
 void kmain(void) {
     const char*str = "Hello, world";
     char *vidptr = (char*)0xb8000; // video memory biegins here
