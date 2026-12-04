@@ -16,6 +16,12 @@ read_port:
     in al, dx; IN io port
     ret
 
+load_idt:
+    mov edx, [esp + 4]
+    lidt [edx]
+    sti
+    ret
+
 write_port:
     mov edx, [esp + 4]; (1/2) arguments
     mov al, [esp + 4 + 4]; (2/2) arguments
