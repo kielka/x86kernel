@@ -22,6 +22,10 @@ load_idt:
     sti
     ret
 
+keyboard_handler:
+    call keyboard_handler_main
+    iretd
+
 write_port:
     mov edx, [esp + 4]; (1/2) arguments
     mov al, [esp + 4 + 4]; (2/2) arguments
